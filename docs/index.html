@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>I'm Sorry ❤️</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background-color: #f7f1c1; /* dull yellow */
+      background-image: linear-gradient(to right, #e0dca6 1px, transparent 1px),
+                        linear-gradient(to bottom, #e0dca6 1px, transparent 1px);
+      background-size: 30px 30px;
+    }
+
+    .container {
+      width: 95%;
+      max-width: 900px;
+      background: #ffffff;
+      border-radius: 16px;
+      padding: 24px;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+      text-align: center;
+    }
+
+    h1 { margin-top: 0; color: #e63946; }
+    p { color: #333; line-height: 1.6; }
+
+    .envelope { width: 220px; height: 140px; margin: 30px auto; position: relative; cursor: pointer; }
+    .envelope .back { width: 100%; height: 100%; background: #f1a7b3; border-radius: 8px; position: absolute; z-index: 1; }
+    .envelope .flap { width: 0; height: 0; border-left: 110px solid transparent; border-right: 110px solid transparent; border-top: 70px solid #e67a8c; position: absolute; top: 0; left: 0; transform-origin: top; transition: transform 0.6s ease; z-index: 3; }
+    .envelope.open .flap { transform: rotateX(180deg); }
+    .letter { position: absolute; width: 90%; height: 90%; background: #fff; top: 5%; left: 5%; border-radius: 6px; padding: 12px; box-sizing: border-box; transform: translateY(40px); opacity: 0; transition: all 0.6s ease; z-index: 2; overflow-y: auto; font-size: 14px; }
+    .envelope.open .letter { transform: translateY(-10px); opacity: 1; }
+
+    .gallery { margin-top: 40px; }
+    .gallery h2 { color: #457b9d; }
+    .photos { display: grid; grid-template-columns: repeat(auto-fit, minmax(120px, 1fr)); gap: 12px; margin-top: 16px; }
+    .photos img { width: 100%; height: 140px; object-fit: cover; border-radius: 10px; box-shadow: 0 4px 10px rgba(0,0,0,0.15); }
+
+    footer { margin-top: 30px; font-size: 13px; color: #777; }
+
+    #forgiveBtn { margin-top: 30px; padding: 14px 24px; font-size: 18px; border: none; border-radius: 30px; background: #f4c430; color: #000; cursor: pointer; }
+    #acceptPopup { display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.8); align-items: center; justify-content: center; z-index: 999; }
+    #acceptPopup div { background: #fff; color: #000; padding: 30px; border-radius: 20px; text-align: center; max-width: 350px; }
+    #acceptPopup .crown { font-size: 60px; animation: pop 0.6s ease forwards; }
+    @keyframes pop { 0% { transform: scale(0); } 50% { transform: scale(1.2); } 100% { transform: scale(1); } }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>I'm Sorry ❤️</h1>
+    <p>Please tap the envelope to read my message.</p>
+
+    <div class="envelope" id="envelope">
+      <div class="back"></div>
+      <div class="flap"></div>
+      <div class="letter">
+        <strong>My Love,</strong><br><br>
+        I am reaching out to you with open arms while you stand on the edge. I am asking you not to walk away.<br><br>
+        I know I have hurt you. I know I pushed you away while trying to heal myself. That was never my intention. I compared us to a relationship still in its infancy because I missed our early days of ease and closeness.<br><br>
+        I failed to see why those days felt so good. They worked because we met each other’s needs. We listened. We never left each other unheard.<br><br>
+        I do not want to cause you any more pain. I do not want to be wasted love or turn this into lost time for you.<br><br>
+        I am listening to my heart, and it keeps choosing you. Over and over.<br><br>
+        We did not lose love. I lost focus. I chose to dwell on the past and fixate on the negatives instead of protecting what we were building.<br><br>
+        I am asking you to take a leap of faith. Hold my hand. Let me lead us back to the vision we shared.<br><br>
+        Your throne is still waiting for you. Please understand me when the crown gets heavy.
+      </div>
+    </div>
+
+    <div class="gallery">
+      <h2>Our Journey 📸</h2>
+      <div class="photos" id="photoContainer">
+        <!-- Images will be added automatically -->
+      </div>
+    </div>
+
+    <button id="forgiveBtn">Take your crown 👑</button>
+
+    <div id="acceptPopup">
+      <div>
+        <div class="crown">👑</div>
+        <h2>You are my Queen</h2>
+        <p>Thank you for forgiving me.<br>I choose you. Always.</p>
+        <button onclick="closePopup()" style="margin-top:20px;padding:10px 20px;border:none;border-radius:20px;background:#e63946;color:#fff;font-size:16px;">Close</button>
+      </div>
+    </div>
+
+    <footer>Made with love and honesty.</footer>
+  </div>
+
+  <script>
+    const envelope = document.getElementById('envelope');
+    envelope.addEventListener('click', () => { envelope.classList.toggle('open'); });
+
+    const forgiveBtn = document.getElementById('forgiveBtn');
+    const popup = document.getElementById('acceptPopup');
+    forgiveBtn.addEventListener('click', () => { popup.style.display = 'flex'; });
+    function closePopup() { popup.style.display = 'none'; }
+
+    // Auto-load images from folder, supporting both .jpg and .jpeg
+    const photoContainer = document.getElementById('photoContainer');
+    const totalPhotos = 20; // max number of images to try
+
+    for (let i = 1; i <= totalPhotos; i++) {
+      const img = document.createElement('img');
+      img.src = `photo${i}.jpeg`; // try .jpeg first
+      img.alt = `Memory ${i}`;
+      img.onerror = () => { // fallback to .jpg
+        img.src = `photo${i}.jpg`;
+        img.onerror = () => img.remove(); // remove if neither exist
+      };
+      photoContainer.appendChild(img);
+    }
+  </script>
+</body>
+</html>
